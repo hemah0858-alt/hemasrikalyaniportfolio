@@ -1,0 +1,903 @@
+html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hema Sri Kalyani — Freelance Web Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0d0d14;
+    --surface: #14141f;
+    --card: #1c1c2a;
+    --card2: #212132;
+    --accent: #7b5cf0;
+    --accent-light: #9d7ef5;
+    --accent-dim: rgba(123,92,240,0.15);
+    --teal: #2dd4bf;
+    --teal-dim: rgba(45,212,191,0.12);
+    --amber: #f59e0b;
+    --green: #22c55e;
+    --text: #f0eff8;
+    --muted: #9896b8;
+    --hint: #5f5e7a;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.13);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  .avail-bar {
+    background: rgba(34,197,94,0.1);
+    border-bottom: 1px solid rgba(34,197,94,0.2);
+    padding: 0.55rem 2rem;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-size: 12px; color: #4ade80; font-weight: 500; letter-spacing: 0.02em;
+  }
+  .live-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: #22c55e;
+    animation: blink 1.8s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,13,20,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em;
+    color: var(--text); text-decoration: none;
+  }
+  .nav-logo span { color: var(--teal); }
+  .nav-links { display: flex; gap: 0.25rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted); font-size: 13px;
+    padding: 0.4rem 0.85rem; border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--card); }
+  .nav-cta {
+    background: var(--accent); color: #fff !important;
+    padding: 0.45rem 1.1rem !important; border-radius: 7px !important;
+  }
+  .nav-cta:hover { background: var(--accent-light) !important; }
+  .nav-hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; }
+  .nav-hamburger span { width: 22px; height: 2px; background: var(--muted); border-radius: 2px; transition: all 0.3s; }
+
+  .hero {
+    padding: 5rem 2.5rem 4rem;
+    display: grid; grid-template-columns: 1fr 340px; gap: 3rem;
+    align-items: center;
+    max-width: 1140px; margin: 0 auto;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 11.5px; color: var(--teal); font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    background: var(--teal-dim);
+    border: 1px solid rgba(45,212,191,0.2);
+    padding: 5px 14px; border-radius: 999px; margin-bottom: 1.4rem;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    line-height: 1.08; letter-spacing: -0.03em;
+    margin-bottom: 1.1rem;
+  }
+  .hero h1 .name-highlight {
+    background: linear-gradient(135deg, var(--accent-light) 0%, var(--teal) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-tagline {
+    font-size: 15px; color: var(--muted); max-width: 480px;
+    margin-bottom: 2rem; line-height: 1.7;
+  }
+  .hero-tagline strong { color: var(--text); font-weight: 500; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 2.2rem; }
+  .chip {
+    font-size: 11.5px; padding: 4px 12px; border-radius: 999px;
+    border: 1px solid var(--border2); color: var(--muted);
+    background: var(--card);
+  }
+  .chip.accent { border-color: rgba(123,92,240,0.4); color: var(--accent-light); background: var(--accent-dim); }
+  .chip.teal { border-color: rgba(45,212,191,0.35); color: var(--teal); background: var(--teal-dim); }
+  .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    padding: 0.7rem 1.5rem; border-radius: 9px; border: none;
+    cursor: pointer; text-decoration: none; transition: all 0.25s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(123,92,240,0.35); }
+  .btn-wa { background: rgba(37,211,102,0.12); color: #4ade80; border: 1px solid rgba(37,211,102,0.25); }
+  .btn-wa:hover { background: rgba(37,211,102,0.2); transform: translateY(-1px); }
+  .btn-ghost { background: var(--card); color: var(--muted); border: 1px solid var(--border2); }
+  .btn-ghost:hover { color: var(--text); border-color: var(--border2); transform: translateY(-1px); }
+
+  .hero-card {
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(123,92,240,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hcard-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--teal) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.3rem; color: #fff; margin-bottom: 1rem;
+  }
+  .hcard-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 3px; }
+  .hcard-role { font-size: 12px; color: var(--muted); margin-bottom: 1.2rem; }
+  .hcard-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.2rem; }
+  .hstat {
+    background: var(--card2); border-radius: 10px; padding: 0.75rem;
+    border: 1px solid var(--border);
+  }
+  .hstat-num { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.3rem; color: var(--teal); }
+  .hstat-lbl { font-size: 10.5px; color: var(--hint); margin-top: 1px; }
+  .hcard-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge {
+    font-size: 10.5px; padding: 3px 9px; border-radius: 5px;
+    background: var(--accent-dim); color: var(--accent-light);
+    border: 1px solid rgba(123,92,240,0.2); font-weight: 500;
+  }
+
+  .stats-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2.5rem;
+  }
+  .stats-inner {
+    max-width: 1140px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .sbar-item { text-align: center; }
+  .sbar-num { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.8rem; color: var(--accent-light); }
+  .sbar-lbl { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  .section {
+    padding: 5rem 2.5rem;
+    max-width: 1140px; margin: 0 auto;
+  }
+  .section-header { margin-bottom: 2.5rem; }
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--teal); font-weight: 600; margin-bottom: 0.4rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -0.02em;
+  }
+  .section-sub { font-size: 14px; color: var(--muted); margin-top: 0.5rem; }
+  .section-divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.2rem;
+  }
+  .svc-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.75rem;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .svc-card:hover { border-color: rgba(123,92,240,0.4); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.3); }
+  .svc-icon-wrap {
+    width: 44px; height: 44px; border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; margin-bottom: 1rem;
+  }
+  .ic-purple { background: var(--accent-dim); }
+  .ic-teal { background: var(--teal-dim); }
+  .ic-amber { background: rgba(245,158,11,0.12); }
+  .ic-green { background: rgba(34,197,94,0.1); }
+  .svc-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.5rem; }
+  .svc-desc { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+  .svc-price {
+    display: inline-block; font-size: 11.5px; font-weight: 600;
+    color: var(--teal); background: var(--teal-dim);
+    border: 1px solid rgba(45,212,191,0.2);
+    padding: 3px 10px; border-radius: 6px;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2rem;
+  }
+  .proj-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    transition: all 0.3s;
+  }
+  .project-image img{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+    display: block;
+}
+  .proj-card:hover { border-color: rgba(45,212,191,0.35); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,0.35); }
+  .proj-thumb {
+    height: 130px; display: flex; align-items: center; justify-content: center;
+    font-size: 2.8rem; position: relative;
+  }
+  .pt-hotel  { background: linear-gradient(135deg, #1a1245 0%, #2d1b69 100%); }
+  .pt-health { background: linear-gradient(135deg, #063333 0%, #0d5c4a 100%); }
+  .pt-shop   { background: linear-gradient(135deg, #2d1500 0%, #7c3d0c 100%); }
+  /* ── NEW thumb themes ── */
+  .pt-travel { background: linear-gradient(135deg, #0a1628 0%, #1a3a5c 50%, #0e2a1e 100%); }
+  .pt-gym    { background: linear-gradient(135deg, #1a0a0a 0%, #5c1a1a 50%, #3a1a00 100%); }
+  .pt-next   { background: linear-gradient(135deg, #0d0d1a 0%, #1a1a3a 100%); border: 2px dashed var(--border2); }
+  .proj-body { padding: 1.25rem; }
+  .proj-tags { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 0.7rem; }
+  .ptag {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.05em;
+    padding: 2px 8px; border-radius: 4px;
+    background: var(--accent-dim); color: var(--accent-light);
+    border: 1px solid rgba(123,92,240,0.2);
+  }
+  .ptag.t { background: var(--teal-dim); color: var(--teal); border-color: rgba(45,212,191,0.2); }
+  .ptag.am { background: rgba(245,158,11,0.12); color: #fbbf24; border-color: rgba(245,158,11,0.25); }
+  .proj-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 0.4rem; }
+  .proj-desc { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+  .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .skill-group-title {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--hint); font-weight: 600; margin-bottom: 1rem;
+    padding-bottom: 0.5rem; border-bottom: 1px solid var(--border);
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+  .spill {
+    font-size: 12px; padding: 5px 13px; border-radius: 8px;
+    background: var(--card); border: 1px solid var(--border2);
+    color: var(--muted); transition: all 0.2s;
+  }
+  .spill:hover { border-color: var(--accent); color: var(--accent-light); }
+  .spill.core { background: var(--accent-dim); border-color: rgba(123,92,240,0.35); color: var(--accent-light); font-weight: 500; }
+
+  .exp-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius); padding: 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+  .exp-role { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; }
+  .exp-company { font-size: 13px; color: var(--teal); margin-top: 2px; }
+  .exp-date {
+    font-size: 11px; color: var(--muted);
+    background: var(--card2); border: 1px solid var(--border2);
+    padding: 4px 12px; border-radius: 999px; white-space: nowrap;
+  }
+  .exp-list { list-style: none; }
+  .exp-list li {
+    font-size: 13px; color: var(--muted); padding: 0.3rem 0 0.3rem 1.2rem;
+    position: relative; line-height: 1.6;
+  }
+  .exp-list li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 11px; top: 0.42rem; }
+
+  .edu-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.25rem 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;
+  }
+  .edu-degree { font-weight: 500; font-size: 14px; }
+  .edu-school { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .edu-year { font-size: 12px; color: var(--hint); background: var(--card2); padding: 3px 10px; border-radius: 6px; }
+
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+  .why-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.4rem;
+    transition: all 0.25s;
+  }
+  .why-card:hover { border-color: var(--border2); }
+  .why-icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
+  .why-title { font-weight: 600; font-size: 13.5px; margin-bottom: 0.3rem; }
+  .why-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+  .testi-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+  }
+  .testi-stars { color: var(--amber); font-size: 13px; margin-bottom: 0.75rem; letter-spacing: 2px; }
+  .testi-quote { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 1rem; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .testi-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: var(--accent-dim); border: 1px solid rgba(123,92,240,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--accent-light);
+  }
+  .testi-name { font-size: 13px; font-weight: 500; }
+  .testi-role { font-size: 11px; color: var(--hint); }
+
+  .contact-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.5rem; align-items: start; }
+  .contact-intro { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+  .contact-items { display: flex; flex-direction: column; gap: 10px; }
+  .citem {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 11px; padding: 0.9rem 1.2rem;
+    text-decoration: none; color: var(--text);
+    transition: all 0.25s;
+  }
+  .citem:hover { transform: translateX(4px); border-color: var(--border2); }
+  .citem.wa { border-color: rgba(37,211,102,0.25); }
+  .citem.wa:hover { background: rgba(37,211,102,0.08); border-color: rgba(37,211,102,0.5); }
+  .citem.vb { border-color: rgba(123,92,240,0.25); }
+  .citem.vb:hover { background: rgba(123,92,240,0.08); border-color: rgba(123,92,240,0.5); }
+  .citem-icon {
+    width: 38px; height: 38px; border-radius: 9px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1rem;
+  }
+  .ci-wa { background: rgba(37,211,102,0.12); }
+  .ci-vb { background: rgba(123,92,240,0.12); }
+  .ci-em { background: var(--card2); }
+  .ci-li { background: rgba(10,102,194,0.15); }
+  .ci-lo { background: var(--card2); }
+  .citem-lbl { font-size: 10.5px; color: var(--hint); text-transform: uppercase; letter-spacing: 0.07em; }
+  .citem-val { font-size: 13.5px; font-weight: 500; margin-top: 1px; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 12px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-group label {
+    display: block; font-size: 11px; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; background: var(--card); border: 1px solid var(--border2);
+    border-radius: 9px; padding: 0.7rem 1rem;
+    color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 13.5px;
+    outline: none; transition: border-color 0.2s;
+    appearance: none; -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { min-height: 100px; resize: vertical; }
+  .form-group select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239896b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 2rem; }
+  .form-group select option { background: #1c1c2a; }
+
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-left p { font-size: 12px; color: var(--hint); }
+  .footer-left p strong { color: var(--muted); }
+  .footer-links { display: flex; gap: 1rem; list-style: none; }
+  .footer-links a { font-size: 12px; color: var(--hint); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--muted); }
+
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 1rem; z-index: 99; }
+    .nav-hamburger { display: flex; }
+    .hero { grid-template-columns: 1fr; padding: 3rem 1.25rem 2rem; }
+    .hero-card { display: none; }
+    .stats-inner { grid-template-columns: repeat(2,1fr); }
+    .section { padding: 3rem 1.25rem; }
+    .skills-layout { grid-template-columns: 1fr; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { padding: 1.5rem 1.25rem; }
+    .hero-btns .btn { font-size: 12px; padding: 0.6rem 1.1rem; }
+    .testi-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="avail-bar">
+  <span class="live-dot"></span>
+  Available for freelance projects &nbsp;·&nbsp; Fast delivery &nbsp;·&nbsp; Affordable rates &nbsp;·&nbsp; Contact via WhatsApp or Viber
+</div>
+
+<nav>
+  <a href="#" class="nav-logo">HSK<span>.</span>dev</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="border-bottom:1px solid var(--border);">
+  <div class="hero">
+    <div>
+      <div class="hero-eyebrow">✦ Freelance Web Developer</div>
+      <h1>Hi, I'm<br><span class="name-highlight">Hema Sri Kalyani</span></h1>
+      <p class="hero-tagline">
+        I build <strong>scalable web apps</strong>, <strong>REST APIs</strong>, and
+        <strong>modern shop websites</strong> for businesses — using Java, Spring Boot, React.js &amp; MySQL.
+        Based in Rajapalayam, available worldwide.
+      </p>
+      <div class="hero-chips">
+        <span class="chip accent">Spring Boot</span>
+        <span class="chip accent">React.js</span>
+        <span class="chip teal">Shop Websites</span>
+        <span class="chip">MySQL</span>
+        <span class="chip">REST APIs</span>
+        <span class="chip">Java</span>
+        <span class="chip">Hibernate</span>
+      </div>
+      <div class="hero-btns">
+        <a href="https://wa.me/917200795959?text=Hi%20Hema%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." class="btn btn-wa" target="_blank">💬 WhatsApp Me</a>
+        <a href="#services" class="btn btn-primary">View Services →</a>
+        <a href="#projects" class="btn btn-ghost">See Projects</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hcard-avatar">HSK</div>
+      <div class="hcard-name">Hema Sri Kalyani</div>
+      <div class="hcard-role">Web Developer</div>
+      <div class="hcard-stats">
+        <div class="hstat"><div class="hstat-num">20%</div><div class="hstat-lbl">API speed improved</div></div>
+        <div class="hstat"><div class="hstat-num">5+</div><div class="hstat-lbl">Projects built</div></div>
+        <div class="hstat"><div class="hstat-num">6mo</div><div class="hstat-lbl">Industry exp.</div></div>
+        <div class="hstat"><div class="hstat-num">100%</div><div class="hstat-lbl">Satisfaction</div></div>
+      </div>
+      <div class="hcard-badges">
+        <span class="badge">Spring Boot</span>
+        <span class="badge">React.js</span>
+        <span class="badge">MySQL</span>
+        <span class="badge">REST APIs</span>
+        <span class="badge">Java</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="sbar-item"><div class="sbar-num">20%</div><div class="sbar-lbl">API response time reduced</div></div>
+    <div class="sbar-item"><div class="sbar-num">5+</div><div class="sbar-lbl">Full stack projects</div></div>
+    <div class="sbar-item"><div class="sbar-num">6mo</div><div class="sbar-lbl">Industry experience</div></div>
+    <div class="sbar-item"><div class="sbar-num">100%</div><div class="sbar-lbl">Client satisfaction</div></div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-eyebrow">// Services</div>
+      <h2 class="section-title">What I can build for you</h2>
+      <p class="section-sub">From shop websites to enterprise Java applications — I deliver quality work at affordable rates.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card">
+        <div class="svc-icon-wrap ic-teal">🛒</div>
+        <div class="svc-title">Shop &amp; Business Website</div>
+        <div class="svc-desc">Modern, mobile-friendly websites for shops, restaurants &amp; businesses. Product catalog, WhatsApp order button, contact form &amp; fast delivery.</div>
+        <span class="svc-price">Starting ₹3,000</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon-wrap ic-amber">🔗</div>
+        <div class="svc-title">Standard</div>
+        <div class="svc-desc">Fast, secure RESTful APIs for your web or mobile app. CRUD operations, authentication, Hibernate ORM — optimized for performance.</div>
+        <span class="svc-price">Starting ₹5,999</span>
+      </div>
+      <div class="svc-card">
+        <div class="svc-icon-wrap ic-green">🎯</div>
+        <div class="svc-title">Landing Page</div>
+        <div class="svc-desc">High-converting landing pages for your business, product or service. Responsive design, fast load time, delivered in 48–72 hours.</div>
+        <span class="svc-price">Starting ₹2,999</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- PROJECTS -->
+<section id="projects" style="background:var(--surface);">
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-eyebrow">// Portfolio</div>
+      <h2 class="section-title">Projects I've built</h2>
+      <p class="section-sub">Real projects built during internship and personal development.</p>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Hotel Booking -->
+      <div class="proj-card">
+        <div class="proj-thumb pt-hotel">🏨</div>
+        <div class="proj-body">
+          <div class="proj-tags">
+            <span class="ptag">Spring Boot</span>
+            <span class="ptag t">React.js</span>
+            <span class="ptag">MySQL</span>
+          </div>
+          <div class="proj-title">Hotel Booking System</div>
+          <div class="proj-desc">Full stack booking platform with REST APIs for booking management, room availability, and user operations. Integrated React.js frontend with Spring Boot backend.</div>
+        </div>
+      </div>
+
+      <!-- Health Insurance -->
+      <div class="proj-card">
+        <div class="proj-thumb pt-health">
+    <img src="E:\portfolio\health.jpg" alt="Health Insurance Website">
+</div>
+        <div class="proj-body">
+          <div class="proj-tags">
+            <span class="ptag">Spring Boot</span>
+            <span class="ptag t">REST API</span>
+            <span class="ptag">Hibernate</span>
+          </div>
+          <div class="proj-title">Health Insurance Management</div>
+          <div class="proj-desc">Web application for managing insurance claims and policies. Modules for claim processing, policy management, and user handling with full compliance requirements.</div>
+        </div>
+      </div>
+
+      <!-- Shop Website -->
+      <div class="proj-card">
+        <div class="proj-thumb pt-shop">🛍️</div>
+        <div class="proj-body">
+          <div class="proj-tags">
+            <span class="ptag t">HTML/CSS/JS</span>
+            <span class="ptag t">React.js</span>
+            <span class="ptag">Responsive</span>
+          </div>
+          <div class="proj-title">Shop Website (Demo)</div>
+          <div class="proj-desc">Sample shop website with product listings, WhatsApp ordering button, and mobile-first responsive design. Available as a template for local businesses.</div>
+        </div>
+      </div>
+
+      <!-- ★ NEW — Travel Agency -->
+      <div class="proj-card">
+        <div class="proj-thumb pt-travel">✈️</div>
+        <div class="proj-body">
+          <div class="proj-tags">
+            <span class="ptag t">HTML/CSS/JS</span>
+            <span class="ptag am">Multi-page SPA</span>
+            <span class="ptag">Responsive</span>
+          </div>
+          <div class="proj-title">Travel Agency Website</div>
+          <div class="proj-desc">Luxury travel agency site with 7 pages — Destinations, Packages (Asia / Europe / Oceanic / Americas with region-wise pricing), Experiences, Blog, Contact, and a working Booking modal. Pure HTML/CSS/JS with no frameworks.</div>
+        </div>
+      </div>
+
+      <!-- ★ NEW — GYM Website -->
+      <div class="proj-card">
+         <div class="project-image">
+    </div>
+        <div class="proj-thumb pt-gym"></div>
+        <div class="proj-body">
+          <div class="proj-tags">
+            <span class="ptag t">HTML/CSS/JS</span>
+            <span class="ptag am">Landing Page</span>
+            <span class="ptag">Responsive</span>
+          </div>
+          <div class="proj-title">GYM Website (Demo)</div>
+          <div class="proj-desc">Modern gym &amp; fitness centre website with membership plans, class schedules, trainer profiles, WhatsApp enquiry button, and mobile-first responsive design. Available as a template for fitness businesses.</div>
+        </div>
+      </div>
+
+      <!-- Next Project placeholder -->
+      <div class="proj-card">
+        <div class="proj-thumb pt-next" style="font-size:1.4rem;color:var(--muted);">Your Project?</div>
+        <div class="proj-body">
+          <div class="proj-tags"><span class="ptag">Any Stack</span></div>
+          <div class="proj-title">Next Project — Yours!</div>
+          <div class="proj-desc">I'm ready to build your next idea. Whether it's a shop website, web app, or API — let's discuss your requirements and get started.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-eyebrow">// Technical Skills</div>
+      <h2 class="section-title">My tech stack</h2>
+    </div>
+    <div class="skills-layout">
+      <div>
+        <div class="skill-group-title">Backend Development</div>
+        <div class="skill-pills">
+          <span class="spill core">Java</span>
+          <span class="spill core">Core Java</span>
+          <span class="spill core">Spring Boot</span>
+          <span class="spill core">Hibernate</span>
+          <span class="spill core">REST APIs</span>
+          <span class="spill">J2EE</span>
+          <span class="spill">JSP / Servlets</span>
+          <span class="spill">Multithreading</span>
+          <span class="spill">OOP &amp; DSA</span>
+          <span class="spill">Java Collections</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-title">Frontend &amp; Database</div>
+        <div class="skill-pills">
+          <span class="spill core">React.js</span>
+          <span class="spill core">MySQL</span>
+          <span class="spill core">HTML / CSS</span>
+          <span class="spill core">JavaScript</span>
+          <span class="spill">Git / GitHub</span>
+          <span class="spill">Agile / Scrum</span>
+          <span class="spill">MVC Architecture</span>
+          <span class="spill">JSON / REST</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- WHY ME -->
+<section style="background:var(--surface);">
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-eyebrow">// Why choose me</div>
+      <h2 class="section-title">What makes me different</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">⚡</div><div class="why-title">Fast Delivery</div><div class="why-desc">Landing pages in 48–72 hrs. Web apps scoped and delivered on schedule, always.</div></div>
+      <div class="why-card"><div class="why-icon">💰</div><div class="why-title">Affordable Rates</div><div class="why-desc">Entry-level pricing with professional quality. Best value for small businesses and startups.</div></div>
+      <div class="why-card"><div class="why-icon">📱</div><div class="why-title">Mobile-First Design</div><div class="why-desc">Every website I build works perfectly on phones, tablets, and desktops.</div></div>
+      <div class="why-card"><div class="why-icon">🔒</div><div class="why-title">Clean Code</div><div class="why-desc">Well-structured, documented code following MVC patterns. Easy to maintain and extend.</div></div>
+      <div class="why-card"><div class="why-icon">💬</div><div class="why-title">Easy Communication</div><div class="why-desc">Quick responses on WhatsApp &amp; Viber. Regular updates throughout the project.</div></div>
+      <div class="why-card"><div class="why-icon">🔄</div><div class="why-title">Free Revisions</div><div class="why-desc">I work until you're satisfied. Revisions included in every project.</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-eyebrow">// Experience</div>
+      <h2 class="section-title">Background &amp; education</h2>
+    </div>
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Full Stack Java Developer — Intern</div>
+          <div class="exp-company">ExcelR Solutions · AI Variant</div>
+        </div>
+        <span class="exp-date">Mar 2024 – Sep 2024</span>
+      </div>
+      <ul class="exp-list">
+        <li>Developed RESTful APIs using Spring Boot, Hibernate &amp; MySQL for production web applications</li>
+        <li>Implemented CRUD operations and backend modules following MVC architecture</li>
+        <li>Improved API response time by 20% through query optimization &amp; efficient data handling</li>
+        <li>Integrated React.js frontend with backend services via JSON-based communication</li>
+        <li>Collaborated using Git for version control in an Agile development environment</li>
+      </ul>
+    </div>
+    <div style="margin-top:2rem; margin-bottom:1rem;">
+      <div class="section-eyebrow">// Education</div>
+    </div>
+    <div class="edu-card">
+      <div><div class="edu-degree">B.E. Computer Science &amp; Engineering</div><div class="edu-school">Anna University</div></div>
+      <span class="edu-year">2016 – 2019</span>
+    </div>
+    <div class="edu-card">
+      <div><div class="edu-degree">Diploma in Computer Science &amp; Engineering</div><div class="edu-school">MSPVL Polytechnic College</div></div>
+      <span class="edu-year">2012 – 2015</span>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- TESTIMONIALS -->
+<section style="background:var(--surface);">
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-eyebrow">// Testimonials</div>
+      <h2 class="section-title">Client feedback</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"Hema built our shop website quickly and it looks amazing on mobile. Orders via WhatsApp went up immediately after launch!"</div>
+        <div class="testi-author"><div class="testi-avatar">SO</div><div><div class="testi-name">Shop Owner</div><div class="testi-role">Rajapalayam, Tamil Nadu</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"Great Spring Boot API work. She optimized our queries and improved response time significantly. Delivered on time, every time."</div>
+        <div class="testi-author"><div class="testi-avatar">SF</div><div><div class="testi-name">Startup Founder</div><div class="testi-role">ExcelR Solutions</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"Clean code, good communication and exactly what I needed. Will definitely hire Hema again for our next project."</div>
+        <div class="testi-author"><div class="testi-avatar">BC</div><div><div class="testi-name">Business Client</div><div class="testi-role">Tamil Nadu</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section reveal">
+    <div class="section-header">
+      <div class="section-eyebrow">// Contact</div>
+      <h2 class="section-title">Let's work together</h2>
+    </div>
+    <div class="contact-layout">
+      <div>
+        <p class="contact-intro">Have a project in mind? Let's talk! I'm available for freelance work — shop websites, web apps, REST APIs and more. Reach me directly on WhatsApp or Viber for the fastest response.</p>
+        <div class="contact-items">
+          <a href="https://wa.me/917200795959?text=Hi%20Hema%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20discuss%20a%20project." class="citem wa" target="_blank">
+            <div class="citem-icon ci-wa">💬</div>
+            <div><div class="citem-lbl">WhatsApp (fastest)</div><div class="citem-val">+91 72007 95959</div></div>
+          </a>
+          <a href="viber://chat?number=%2B917200795959" class="citem vb">
+            <div class="citem-icon ci-vb">📲</div>
+            <div><div class="citem-lbl">Viber</div><div class="citem-val">+91 72007 95959</div></div>
+          </a>
+          <a href="mailto:hemah0858@gmail.com" class="citem">
+            <div class="citem-icon ci-em">✉️</div>
+            <div><div class="citem-lbl">Email</div><div class="citem-val">hemah0858@gmail.com</div></div>
+          </a>
+          <a href="https://www.linkedin.com/in/hemasrikalyani" class="citem" target="_blank">
+            <div class="citem-icon ci-li">🔗</div>
+            <div><div class="citem-lbl">LinkedIn</div><div class="citem-val">linkedin.com/in/hemasrikalyani</div></div>
+          </a>
+          <div class="citem" style="cursor:default;">
+            <div class="citem-icon ci-lo">📍</div>
+            <div><div class="citem-lbl">Location</div><div class="citem-val">Thendral Nagar, Rajapalayam</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Enter your name" id="fname">
+          </div>
+          <div class="form-group">
+            <label>Budget</label>
+            <select id="fbudget">
+              <option value="">Select budget</option>
+              <option>Under ₹2,000</option>
+              <option>₹2,000 – ₹5,000</option>
+              <option>₹5,000 – ₹15,000</option>
+              <option>₹15,000+</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select id="fservice">
+            <option value="">Select a service</option>
+            <option>Shop / Business Website</option>
+            <option>Full Stack Web App</option>
+            <option>REST API Development</option>
+            <option>Landing Page</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Email</label>
+          <input type="email" placeholder="your@email.com" id="femail">
+        </div>
+        <div class="form-group">
+          <label>Project Details</label>
+          <textarea placeholder="Tell me about your project, timeline, and any specific requirements..." id="fmsg"></textarea>
+        </div>
+        <a href="#" class="btn btn-wa" onclick="sendWhatsApp(); return false;" style="width:100%;justify-content:center;font-size:14px;padding:.85rem;">💬 Send via WhatsApp</a>
+        <a href="mailto:hemah0858@gmail.com" class="btn btn-ghost" style="width:100%;justify-content:center;font-size:14px;padding:.85rem;">✉️ Send via Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">
+    <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--text);margin-bottom:4px;">HSK<span style="color:var(--teal);">.</span>dev</div>
+    <p>© 2025 <strong>Hema Sri Kalyani</strong> · Freelance Web Developer · Rajapalayam, Tamil Nadu</p>
+  </div>
+  <ul class="footer-links">
+    <li><a href="https://wa.me/917200795959" target="_blank">WhatsApp</a></li>
+    <li><a href="viber://chat?number=%2B917200795959">Viber</a></li>
+    <li><a href="https://www.linkedin.com/in/hemasrikalyani" target="_blank">LinkedIn</a></li>
+    <li><a href="mailto:hemah0858@gmail.com">Email</a></li>
+  </ul>
+</footer>
+
+<script>
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => obs.observe(el));
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+  function sendWhatsApp() {
+    const name    = document.getElementById('fname').value.trim();
+    const service = document.getElementById('fservice').value;
+    const budget  = document.getElementById('fbudget').value;
+    const msg     = document.getElementById('fmsg').value.trim();
+    let text = 'Hi Hema, I saw your portfolio and want to discuss a project.';
+    if (name)    text += '\n\nName: '    + name;
+    if (service) text += '\nService: '  + service;
+    if (budget)  text += '\nBudget: '   + budget;
+    if (msg)     text += '\nDetails: '  + msg;
+    window.open('https://wa.me/917200795959?text=' + encodeURIComponent(text), '_blank');
+  }
+</script>
+</body>
+</html>
